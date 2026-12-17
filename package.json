@@ -8,7 +8,7 @@
   "main": "index.js",
   "scripts": {
     "build:ui": "cd ../practice-fe && npm run build && cp -r dist ../practice-be/dist",
-    "deploy:full": "git add . && git commit -m 'deploy' && git push -u origin main",
+    "deploy:full": "git add . && git commit -m 'deploy' && git push",
     "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "node --watch index.js"
