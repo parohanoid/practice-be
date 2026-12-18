@@ -28,13 +28,9 @@ app.get("/api/notes", (req, res) => {
 })
 
 app.get("/api/notes/:id", (req, res) => {
-  const id = req.params.id
-  const note = notes.find((note) => note.id == id)
-  if (note) {
-    res.json(note)
-  } else {
-    res.status(404).end()
-  }
+  Note.findById(req.body.params.id).then(note => {
+    response.json(note)
+  })
 })
 
 app.delete("/api/notes/:id", (req, res) => {
@@ -56,18 +52,14 @@ app.post("/api/notes", (req, res) => {
     })
   }
   
-  const note = {
+  const note = new Note({
     content: req.body.content,
     important: req.body.important || false,
-    id: generatedId()
-  }
+  })
 
-  notes = notes.concat(note)
-
-  res.status(201).json(note)
-
-  console.log(req.headers)
-  console.log(note)
+  note.save().then(result => {
+    res.json(result)
+  })
 })
 
 
