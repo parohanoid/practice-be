@@ -1,5 +1,7 @@
+require('dotenv').config()
 const express = require("express")
 const app = express()
+const Note = require("./models/note")
 
 app.use(express.static("dist"))
 app.use(express.json())
@@ -15,30 +17,14 @@ const requestLogger = (req, res, next) => {
 
 app.use(requestLogger)
 
-let notes = [
-  {
-    id: "1",
-    content: "HTML is easy",
-    important: true
-  },
-  {
-    id: "2",
-    content: "Browser can execute only JavaScript",
-    important: false
-  },
-  {
-    id: "3",
-    content: "GET and POST are the most important methods of HTTP protocol",
-    important: true
-  }
-]
-
 app.get("/", (req, res) => {
   res.send("Hello World")
 })
 
 app.get("/api/notes", (req, res) => {
-  res.json(notes)
+  Note.find({}).then( result => {
+    res.json(result)
+  })
 })
 
 app.get("/api/notes/:id", (req, res) => {
