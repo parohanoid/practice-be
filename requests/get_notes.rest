@@ -2,10 +2,31 @@ GET http://localhost:3001/api/notes
 
 ###
 
-GET http://localhost:3001/api/notes/4
-
-
+GET http://localhost:3001/api/notes/6b252916da3764fe9f7f7aa8
 
 ###
 
 GET http://localhost:3001/api/dcuihbicdjnkdc
+
+###
+POST http://localhost:3001/api/notes
+Content-Type: application/json
+
+{
+    "content": "lol",
+    "important": true
+}
+
+###
+
+DELETE http://localhost:3001/api/notes/dsfjvaijcxm
+
+###
+
+PUT http://localhost:3001/api/notes/6b252916da3764fe9f7f7aa9
+Content-Type: application/json
+
+{
+    "content": "rohan updated it with put"
+}
+
